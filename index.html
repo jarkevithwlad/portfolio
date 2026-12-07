@@ -317,6 +317,29 @@
             gap: 1rem;
         }
 
+        .unity-card {
+            text-decoration: none;
+        }
+
+        .unity-card:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 4px;
+        }
+
+        .unity-card-caption {
+            position: absolute;
+            inset: auto 0 0;
+            display: grid;
+            gap: 0.35rem;
+            padding: 2rem 1.25rem 1.25rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.94) 40%);
+            color: white;
+        }
+
+        .unity-card-caption > strong {
+            font-size: 1.1rem;
+        }
+
         /* About Section */
         .about-content {
             max-width: 900px;
@@ -843,6 +866,14 @@
                     <div class="project-link">Смотреть проект →</div>
                 </div>
             </a>
+            <a href="https://jarkevithwlad.github.io/tz_unity/" target="_blank" rel="noopener" class="project-card unity-card">
+                <img src="tz_unity.png" alt="" width="1152" height="1160" loading="lazy">
+                <span class="unity-card-caption">
+                    <strong>Тестовое задание · Unity WebGL</strong>
+                    <span>Всего 1 380 треугольников · PBR-текстуры</span>
+                    <span class="project-link">Открыть демо ↗</span>
+                </span>
+            </a>
         </div>
     </section>
 
@@ -1120,9 +1151,9 @@
             lbNext.classList.toggle('lb-hidden', lbIndex === lbImages.length - 1);
         }
 
-        // Вешаем обработчики на все карточки в галереях
+        // Карточка Unity открывает демо напрямую, без просмотра изображения.
         document.querySelectorAll('.gallery-grid').forEach(grid => {
-            const cards = Array.from(grid.querySelectorAll('.project-card'));
+            const cards = Array.from(grid.querySelectorAll('.project-card:not(.unity-card)'));
 
             // Собираем картинки этой галереи
             const imgs = cards.map(card => {
